@@ -13,7 +13,7 @@ class ThemeAssetsTest extends TestCase
     protected function defineEnvironment($app)
     {
         parent::defineEnvironment($app);
-        $this->publicDirectory = __DIR__.'/../runtime/theme-'.bin2hex(random_bytes(6));
+        $this->publicDirectory = $app->basePath('theme-'.bin2hex(random_bytes(6)));
         $app->usePublicPath($this->publicDirectory);
     }
 

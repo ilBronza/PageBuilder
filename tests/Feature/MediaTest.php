@@ -20,7 +20,7 @@ class MediaTest extends TestCase
     {
         parent::defineEnvironment($app);
         $app['config']->set('pagebuilder.media.libraries', ['documents'=>['disk'=>'public', 'label'=>'Immagini documenti'], 'other'=>['disk'=>'public']]);
-        $app['config']->set('filesystems.disks.public', ['driver'=>'local', 'root'=>__DIR__.'/../runtime/storage/media-tests', 'url'=>'http://localhost/storage', 'visibility'=>'public']);
+        $app['config']->set('filesystems.disks.public', ['driver'=>'local', 'root'=>$app->storagePath('media-tests'), 'url'=>'http://localhost/storage', 'visibility'=>'public']);
         $app['config']->set('media-library.image_driver', 'gd');
     }
 

@@ -29,7 +29,12 @@ class ProductContext implements \IlBronza\PageBuilder\Contracts\ContextProvider
 }
 abstract class TestCase extends \Orchestra\Testbench\TestCase
 {
-    public static function applicationBasePath(): string { return __DIR__.'/runtime'; }
+    public static function applicationBasePath(): string
+    {
+        static $runtime;
+
+        return $runtime ??= require __DIR__.'/runtime.php';
+    }
     protected function getPackageProviders($app) { return [PageBuilderServiceProvider::class]; }
     protected function defineEnvironment($app) {
         $app['config']->set('database.default','sqlite');

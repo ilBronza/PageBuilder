@@ -61,7 +61,7 @@ composer test
 php ../.ibtest/vendor/phpunit/phpunit/phpunit -c phpunit.xml --no-coverage
 ```
 
-`tests/bootstrap.php` usa il vendor del package oppure, nello sviluppo nel monorepo IlBronza, `../.ibtest/vendor`; `PAGEBUILDER_TEST_VENDOR` può indicare un altro vendor compatibile. Copia lo scheletro Testbench in `tests/runtime`, senza scrivere nel vendor condiviso. Non usa `RefreshDatabase`.
+`tests/bootstrap.php` usa il vendor del package oppure, nello sviluppo nel monorepo IlBronza, `../.ibtest/vendor`; `PAGEBUILDER_TEST_VENDOR` può indicare un altro vendor compatibile. La suite crea la sua applicazione Laravel in `../.ibtest/testbench/pageBuilder`. Con un checkout autonomo usa la directory temporanea di sistema. Non usa `RefreshDatabase`.
 
 I test coprono integrità, storia, griglie, duplicazione, errori HTTP, parità PHP/JS, Eloquent su due modelli, aree multiple, template condivisi, accessi negati, escaping, perdita di riferimenti e contenuti orfani. Il test opzionale FileCabinet usa i tipi reali locali `FormrowText`, `Formrow` e `Dossierrow` con il caricamento del record simulato: non certifica una installazione completa di FileCabinet. Vedi [verifiche e limiti](docs/verification.md).
 

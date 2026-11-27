@@ -14,7 +14,7 @@ I risultati delle sezioni successive descrivono gli incrementi precedenti.
 - **23 test PHP, 142 asserzioni**, tutti passati su PHP 8.4.23: pubblicazione dedicata `pagebuilder.variables`, funzionamento senza file locale, copia personalizzata conservata sia ripubblicando senza `--force` sia aggiornando `pagebuilder.assets --force`, URL versionato e caricamento nelle view e nelle opzioni del workspace.
 - **11 test browser**, tutti passati: un file CSS locale con override parziali colora campioni, anteprima modificabile e anteprima isolata dei template collegati. I valori omessi restano quelli del package; il caricamento successivo del CSS pubblico non annulla gli override e i cambi di documento non duplicano il link nel documento dell’editor.
 - **76 test Node**, tutti passati. Sintassi dei moduli JavaScript modificati e `git diff --check` verificati.
-- La prova Laravel pubblica gli asset in una directory temporanea dedicata sotto `tests/runtime`, rimossa a fine test. Nessuna pubblicazione in applicazioni esterne.
+- La prova Laravel pubblica gli asset in una directory temporanea dedicata dentro la runtime di Testbench, rimossa a fine test. Nessuna pubblicazione in applicazioni esterne.
 
 ## Palette colori — 26 ottobre 2026
 
